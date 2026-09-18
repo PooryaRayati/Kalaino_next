@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* :root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+@keyframes navbar {
+  0% {
+    opacity: 0;
+    transform: translateY(-300px);
+  }
+
+  69% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+  70% {
+    width: 300px;
+  }
+
+  100% {
+    width: 15rem;
+  }
+}
+
+@theme {
+  --animate-navbar: navbar 1s ease alternate;
+}
+
+.icons:hover {
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 38, 255);
+  transition: .8s all;
+}
+
+.icons:not(:hover) {
+  background: none;
+  color: rgb(255, 255, 255);
+  transition: .4s all;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("/Font-Caveat/Caveat-bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "LXGW";
+  src: url("/Font-LXGW/LXGWWenKaiTC-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.Menu {
+  animation: Menu .5s ease alternate;
+}
+
+@keyframes Menu {
+  from {
+    opacity: 0;
+    transform: translateX(500px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.menu_but:hover {
+  width: 2em;
+  height: 2em;
+  transition: .3s all;
+}
+
+.menu_but:not(:hover) {
+  width: 1.5em;
+  height: 1.5em;
+  transition: .3s all;
+}
+
+.close:hover {
+  background-color: red;
+  border-color: red;
+  padding-inline: 15px;
+  transition: .3s all;
+}
+
+.close:not(:hover) {
+  background: none;
+  border-color: white;
+  transition: .3s all;
+}
+
+.header{
+  box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+  backdrop-filter: blur(20px);
+}
+
