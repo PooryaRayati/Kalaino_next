@@ -41,7 +41,7 @@ const AboutPage = () => {
 
     return (
         <div className="w-full relative">
-            <div className="flex required justify-center relative required bg-[url('/images/header_bg.jpeg')] bg-cover bg-center w-full h-130">
+            <div className="flex required justify-center relative required bg-[url('/images/header_bg.webp')] bg-cover bg-center w-full h-130 bg-amber-50">
                 <div className="flex fixed pt-0.5 mt-8 bg-gray-950 w-60 h-10 rounded-lg items-center justify-around  animate-navbar">
                     <Link href={"/"}>
                         <button className="text-amber-50 px-3 hover:bg-amber-100 hover:text-gray-700 transition p-0.5 rounded-md">

@@ -71,8 +71,36 @@ body {
 }
 
 @font-face {
+  font-family: "NUM";
+  src: url("/Font_NUM/NotoSansNandinagari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "sans";
+  src: url("/public/Font-Open_Sans/OpenSans-VariableFont_wdth\,wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Barcode";
+  src: url("/Font-Barcode/LibreBarcode39Extended-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
   font-family: "LXGW";
   src: url("/Font-LXGW/LXGWWenKaiTC-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "NSJ";
+  src: url("/Font-Noto_Sans_JP/NotoSansJP-VariableFont_wght.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
@@ -118,8 +146,32 @@ body {
   transition: .3s all;
 }
 
-.header{
+.header {
   box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+  background-color: rgba(240, 248, 255, 0.685);
   backdrop-filter: blur(20px);
 }
 
+/* مخفی کردن اسکرول‌بار در همه مرورگرها */
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none !important;
+  /* IE و Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+.profil_bg {
+  background: #002e0c;
+  background: linear-gradient(106deg, rgba(0, 46, 12, 1) 0%, rgba(26, 138, 56, 1) 100%, rgba(0, 77, 20, 1) 100%);
+}
+
+
+.box{
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}

@@ -5,9 +5,9 @@ import Logo from '../../../elements/Logo'
 import Card from "../../../elements/notification"
 import Submit_but from '../../../elements/button'
 import Loader from '../../../elements/Loader'
+import axios from 'axios';
 import { useFormik } from 'formik';
 import React, { useEffect, useState } from "react";
-
 
 
 
@@ -20,22 +20,35 @@ const AuthPage = () => {
     const [notifState, setNotifState] = useState("hidden")
     const [notiftextup, setNotiftextup] = useState("Success message")
     const [notiftextDown, setNotiftextDown] = useState("Everything seems great")
+    const [isSmall, setIsSmall] = useState(false);
+    const [allAccounts, setAllAccounts] = useState([]);
+
 
     function change() {
         setShow(!show)
         setType(type == "password" ? "text" : "password")
     }
 
-    const [isSmall, setIsSmall] = useState(false);
 
     useEffect(() => {
+        const call_accounts = async () => {
+            try {
+                const response = await axios.get("https://68b33375c28940c9e69e683e.mockapi.io/api_poorix/v1/Accounts")
+                setLoading_s(false)
+                setAllAccounts(response.data)
+                // console.log(allAccounts)
+                return response;
+            } catch (error) {
+                setNotiftextup("Error message")
+                setNotiftextDown("error !!! try again")
+                setNotifState("flex")
+            }
+        }
+        call_accounts()
+
         function checkWidth() {
             setIsSmall(window.innerWidth < 440);
         }
-        setTimeout(() => {
-            setLoading_s(false)
-        }, 4000);
-
         checkWidth(); // بار اول
         window.addEventListener("resize", checkWidth);
 
@@ -49,6 +62,7 @@ const AuthPage = () => {
         },
         onSubmit: (values) => {
             setNotifState("hidden")
+            console.log(allAccounts)
             if (!values.username) {
                 setNotiftextup("Error message")
                 setNotiftextDown("Phone number field is empty!!")
@@ -85,6 +99,13 @@ const AuthPage = () => {
                 setNotiftextDown("Everything seems great")
                 setPending(true)
             }
+            allAccounts.map(item=>{
+                if(item.username == values.username && item.password == values.password ){
+                    localStorage.setItem("Account", item.username);
+                    localStorage.setItem("Password", item.password);
+                    window.location.href="/"
+                }
+            })
             setTimeout(() => {
                 setNotifState("hidden")
                 setPending(false)
@@ -96,7 +117,7 @@ const AuthPage = () => {
         <div className="flex items-center w-full h-[100vh] justify-center max-w-md mx-[20px]">
             <Card state={notifState} text1={notiftextup} text2={notiftextDown} />
             <div className={`flex relative flex-col w-full h-[450px] border-[1px] ${isSmall ? "border-none" : "rounded-[10px] border-gray-400"} px-10 py-7`}>
-                <div className={`flex absolute required: ${Loading_s ? "" : "hidden"} justify-center items-center mx-0 backdrop-blur-md bg-gray-600/60 rounded-[10px] z-2 top-0 left-0 w-full h-full `}><Loader/></div>
+                <div className={`flex absolute required: ${Loading_s ? "" : "hidden"} justify-center items-center mx-0 backdrop-blur-md bg-gray-600/60 rounded-[10px] z-2 top-0 left-0 w-full h-full `}><Loader /></div>
                 <div className="flex justify-between w-[100%]">
                     <svg className='stroke-red-700 text-red-600' xmlns="http://www.w3.org/2000/svg" width="17px" height="17px" viewBox="0 0 24 24">
                         <circle cx={12} cy={12} r={0} fill="currentColor">
