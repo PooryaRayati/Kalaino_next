@@ -1,14 +1,19 @@
 "use client";
 import Link from 'next/link';
-import React, { useState , useEffect  } from 'react';
-import { json } from 'stream/consumers';
+import React, { useState, useEffect } from 'react';
 
 
-const Card = ({ width, show, Close , Account }: { width: string, show: boolean, Account : string , Close: () => void }) => {
-    const language_state = localStorage.getItem("Language");
-    const [language,setLanguage] = useState(language_state)
+const Card = ({ width, show, Close, Account }: { width: string; show: boolean; Account: string; Close: () => void }) => {
+    const [language, setLanguage] = useState<string>('English');
+
+    useEffect(() => {
+        const savedLanguage = localStorage.getItem('Language');
+        if (savedLanguage === 'English' || savedLanguage === 'German') {
+            setLanguage(savedLanguage);
+        }
+    }, []);
     return (
-        <div className={`Menu ${show ? "" : "hidden"} max-w-xs- fixed right-0 top-0 w-[${width}] bg-white border border-gray-200 rounded-l-xl overflow-hidden shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.08),0_15px_15px_-6px_rgba(0,0,0,0.06)] transition-all duration-300`}>
+        <div className={`Menu ${show ? "" : "hidden"} fixed right-0 top-0 bg-white rounded-l-xl overflow-hidden shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.08),0_15px_15px_-6px_rgba(0,0,0,0.06)] transition-all duration-300`} style={{ width }}>
             <div className="px-4 py-4 border-b border-gray-200 bg-gradient-to-r from-blue-700 to-blue-600">
                 <div className="flex items-center justify-between">
                     <p className="text-xs font-medium text-blue-200 uppercase tracking-wider">
@@ -68,7 +73,7 @@ const Card = ({ width, show, Close , Account }: { width: string, show: boolean, 
                         <path clipRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fillRule="evenodd" />
                     </svg>
                 </a>
-                <div className="group relative flex flex-col gap-2 items-start h-30 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 transition-all duration-200">
+                <div className="group relative flex flex-col gap-2 items-start h-[120px] px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 transition-all duration-200">
                     <div className="flex w-full">
                         <div className="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:scale-y-100 scale-y-80" />
                         <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center mr-3 group-hover:bg-blue-200 transition-colors duration-200">
@@ -81,8 +86,8 @@ const Card = ({ width, show, Close , Account }: { width: string, show: boolean, 
                             <path clipRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fillRule="evenodd" />
                         </svg>
                     </div>
-                    <div className="flex w-full gap-2 bg-blue-100 h-full rounded-lg items-center px-2 border-1 border-gray-400">
-                        <button onClick={()=>{localStorage.setItem("Language","English"),window.location.reload()}} className={`flex items-center gap-1 rounded-xl px-2 py-1 ${language == "English" ? "bg-blue-600 text-amber-50" : "bg-none"} border-1 border-gray-400 `}>
+                    <div className="flex w-full gap-2 bg-blue-100 h-full rounded-lg items-center px-2 border border-gray-400">
+                        <button onClick={() => { localStorage.setItem("Language", "English"); setLanguage("English"); window.location.reload(); }} className={`flex items-center gap-1 rounded-xl px-2 py-1 ${language == "English" ? "bg-blue-600 text-amber-50" : "bg-none"} border border-gray-400 `}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512">
                                 <mask id="SVGqdEcMdXs">
                                     <circle cx={256} cy={256} r={256} fill="#fff"></circle>
@@ -96,7 +101,7 @@ const Card = ({ width, show, Close , Account }: { width: string, show: boolean, 
                             </svg>
                             <span>English</span>
                         </button>
-                        <button onClick={()=>{localStorage.setItem("Language","German"),window.location.reload()}} className={`flex items-center gap-1 rounded-xl px-2 py-1 border-1 ${language == "German" ? "bg-blue-600 text-amber-50" : "bg-none"} border-gray-400`}>
+                        <button onClick={() => { localStorage.setItem("Language", "German"); setLanguage("German"); window.location.reload(); }} className={`flex items-center gap-1 rounded-xl px-2 py-1 border ${language == "German" ? "bg-blue-600 text-amber-50" : "bg-none"} border-gray-400`}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 64 64">
                                 <path fill="#3e4347" d="M31.9 2C18.8 2 7.7 10.4 3.6 22h56.6C56.1 10.4 45 2 31.9 2"></path>
                                 <path fill="#ffe62e" d="M31.9 62c13.1 0 24.2-8.3 28.3-20H3.6c4.1 11.7 15.2 20 28.3 20"></path>
@@ -119,7 +124,7 @@ const Card = ({ width, show, Close , Account }: { width: string, show: boolean, 
                         <path clipRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fillRule="evenodd" />
                     </svg>
                 </a>
-                <button onClick={()=>{localStorage.setItem("Account",""),window.location.reload()}} className="group relative w-full flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-red-50 transition-all duration-200">
+                <button onClick={() => { localStorage.setItem("Account", ""), window.location.reload() }} className="group relative w-full flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-red-50 transition-all duration-200">
                     <div className="absolute left-0 top-0 h-full w-1 bg-red-500 rounded-r opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:scale-y-100 scale-y-80" />
                     <div className="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center mr-3 group-hover:bg-red-200 transition-colors duration-200">
                         <svg fill="currentColor" viewBox="0 0 20 20" className="h-5 w-5 text-red-500 group-hover:text-red-600" xmlns="http://www.w3.org/2000/svg">

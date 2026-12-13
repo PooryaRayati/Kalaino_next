@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-/* :root {
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
   --background: #ffffff;
   --foreground: #171717;
 }
-
-.
 
 @theme inline {
   --color-background: var(--background);
@@ -13,19 +13,13 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fd0000;
 } */
+
+
 
 @keyframes navbar {
   0% {
@@ -146,9 +140,39 @@ body {
   transition: .3s all;
 }
 
+.SearchBox:focus-within{
+  /* margin-top: 11px; */
+  transform: translateY(50px);
+  background: #fdfdfdab; 
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+  transition: 1s all;
+
+}
+.SearchBox:not(:focus-within){
+  /* margin-top: 11px; */
+  transform: translateY(0px);
+  background: none;
+  transition: 1s all;
+  box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+}
+
+
+.search_btn:hover{
+  background-color: rgba(79, 80, 80, 0.726);
+  border-radius: 5px;
+  color: #ffffff;
+  transition: 0.5s all;
+}
+.search_btn:not(:hover){
+  background:none;
+  color: gray;
+  transition: 0.5s all;
+
+}
+
 .header {
   box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
-  background-color: rgba(240, 248, 255, 0.685);
   backdrop-filter: blur(20px);
 }
 

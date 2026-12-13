@@ -4,7 +4,7 @@ import styled from 'styled-components';
 const Form = ({text}:{text:string}) => {
     return (
         <StyledWrapper>
-            <div className={`modal`}>
+            <div className={`modal dark:text-gray-800`}>
                 <form className="form">
                     <div className="credit-card-info--form">
                         <div className="input_container">

@@ -9,7 +9,10 @@ import axios from 'axios';
 import { useFormik } from 'formik';
 import React, { useEffect, useState } from "react";
 
-
+type FormValues = {
+    username: string;
+    password: string;
+}
 
 const AuthPage = () => {
     const [show, setShow] = useState(true)
@@ -21,7 +24,7 @@ const AuthPage = () => {
     const [notiftextup, setNotiftextup] = useState("Success message")
     const [notiftextDown, setNotiftextDown] = useState("Everything seems great")
     const [isSmall, setIsSmall] = useState(false);
-    const [allAccounts, setAllAccounts] = useState([]);
+    const [allAccounts, setAllAccounts] = useState<FormValues[]>([]);
 
 
     function change() {
@@ -149,13 +152,13 @@ const AuthPage = () => {
                             value={formik.values.username}
                             onChange={formik.handleChange}
                             type={"text"}
-                            className="peer w-full rounded-lg border border-gray-400 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none transition-all focus:border-2 focus:border-blue-600"
+                            className="peer w-full rounded-lg border border-gray-400 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none transition-all focus:border-2 focus:border-blue-600 dark:text-white"
                         />
 
 
                         <label
                             htmlFor={"username"}
-                            className="pointer-events-none absolute right-5 top-1/2 rounded-2xl -translate-y-1/2 bg-white px-1 text-sm text-gray-500 transition-all 
+                            className="pointer-events-none absolute right-5 top-1/2 rounded-2xl -translate-y-1/2 bg-white px-1 text-sm text-gray-500 transition-all dark:bg-[#050016]
                             peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-600 
                             peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-gray-700"
                         >
@@ -171,10 +174,10 @@ const AuthPage = () => {
                             value={formik.values.password}
                             onChange={formik.handleChange}
                             type={type}
-                            className="peer w-full rounded-lg border border-gray-400 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none transition-all focus:border-2 focus:border-blue-600"
+                            className="peer w-full rounded-lg border border-gray-400 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none transition-all focus:border-2 focus:border-blue-600 dark:text-white"
                         />
 
-                        <label htmlFor={"password"} className={`absolute left-5 top-1/2 -translate-y-1/2 p-[5px] rounded bg-blue-50 ${status ? "" : "hidden"}`} onClick={change}>
+                        <label htmlFor={"password"} className={`absolute left-5 top-1/2 -translate-y-1/2 p-[5px] rounded bg-blue-50 ${status ? "" : "hidden"} dark:bg-[#050016]`} onClick={change}>
                             <svg className={`opacity-[0.7] ${show ? "" : "hidden"}`} xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24">
                                 <path fill="currentColor" d="M12 19c.946 0 1.81-.103 2.598-.281l-1.757-1.757c-.273.021-.55.038-.841.038c-5.351 0-7.424-3.846-7.926-5a8.6 8.6 0 0 1 1.508-2.297L4.184 8.305c-1.538 1.667-2.121 3.346-2.132 3.379a1 1 0 0 0 0 .633C2.073 12.383 4.367 19 12 19m0-14c-1.837 0-3.346.396-4.604.981L3.707 2.293L2.293 3.707l18 18l1.414-1.414l-3.319-3.319c2.614-1.951 3.547-4.615 3.561-4.657a1 1 0 0 0 0-.633C21.927 11.617 19.633 5 12 5m4.972 10.558l-2.28-2.28c.19-.39.308-.819.308-1.278c0-1.641-1.359-3-3-3c-.459 0-.888.118-1.277.309L8.915 7.501A9.3 9.3 0 0 1 12 7c5.351 0 7.424 3.846 7.926 5c-.302.692-1.166 2.342-2.954 3.558"></path>
                             </svg>
@@ -185,7 +188,7 @@ const AuthPage = () => {
                         </label>
                         <label
                             htmlFor={"password"}
-                            className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 bg-white px-1 text-sm text-gray-500 transition-all 
+                            className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 bg-white px-1 text-sm text-gray-500 transition-all dark:bg-[#050016]
                             peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-600 
                             peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-gray-700"
                         >

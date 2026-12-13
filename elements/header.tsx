@@ -2,11 +2,13 @@
 import Logo from "./Logo";
 import "../app/globals.css";
 import Link from "next/link";
+import { useRef } from "react";
+import Top_head from "./top_head";
 
-export default function Head_component() {
+export default function Head_component({searchBox}:{searchBox: () => void}) {
 
   return (
-    <div className="flex justify-center w-full">
+    <div className="flex justify-center w-full z-30">
       <div className="flex fixed bottom-6 py-1 justify-between px-1 items-center backdrop-blur-xs bg-blue-700/80 w-1/2 h-15 rounded-4xl shadow-gray-700 shadow-md">
         <div className="flex icons flex-col items-center justify-center py-1 w-25 rounded-4xl">
           <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
@@ -20,12 +22,14 @@ export default function Head_component() {
           </svg>
           <small className=" ">Rewards</small>
         </div>
-        <div className="flex icons flex-col items-center justify-center py-1 w-25 rounded-4xl">
-          <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
-            <path fill="currentColor" fillRule="evenodd" d="M14.385 15.446a6.75 6.75 0 1 1 1.06-1.06l5.156 5.155a.75.75 0 1 1-1.06 1.06zm-7.926-1.562a5.25 5.25 0 1 1 7.43-.005l-.005.005l-.005.004a5.25 5.25 0 0 1-7.42-.004" clipRule="evenodd"></path>
-          </svg>
-          <small className=" ">Search</small>
-        </div>
+        <button onClick={searchBox}>
+          <div className="flex icons flex-col items-center justify-center py-1 w-25 rounded-4xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
+              <path fill="currentColor" fillRule="evenodd" d="M14.385 15.446a6.75 6.75 0 1 1 1.06-1.06l5.156 5.155a.75.75 0 1 1-1.06 1.06zm-7.926-1.562a5.25 5.25 0 1 1 7.43-.005l-.005.005l-.005.004a5.25 5.25 0 0 1-7.42-.004" clipRule="evenodd"></path>
+            </svg>
+            <small className="">Search</small>
+          </div>
+        </button>
         <div className="flex icons flex-col items-center justify-center py-1 w-25 rounded-4xl">
           <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24">
             <g fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth={2}>

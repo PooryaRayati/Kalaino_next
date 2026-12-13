@@ -65,13 +65,13 @@ const Profile = () => {
                     <div className="text-black/80 text-sm font-[sans] font-bold">Savings</div>
                     <br />
                     <div className="flex items-center justify-between">
-                        <div className=" text-2xl font-[NUM]">
+                        <div className=" text-2xl font-[NUM] text-gray-900">
                             $0.00
                             <div className="text-sm text-black/60 font-bold font-[NUM]">0.0% Discount</div>
                         </div>
                         <div className="flex flex-col items-center border-2 p-2 border-green-900/80 bg-green-700/20 rounded-tl-2xl rounded-br-2xl">
-                            <small className=" opacity-80">Kalaino Barcode</small>
-                            <div className="text-4xl font-[Barcode]">$0.00</div>
+                            <small className=" opacity-80 text-gray-900">Kalaino Barcode</small>
+                            <div className="text-4xl font-[Barcode]  text-gray-900">$0.00</div>
                         </div>
 
                     </div>

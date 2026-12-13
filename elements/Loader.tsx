@@ -5,7 +5,7 @@ import styled from 'styled-components';
 const Loader = () => {
   return (
     <StyledWrapper>
-      <div className="loader">
+      <div className="loader z-100">
         <div data-glitch="Loading..." className="glitch">Loading...</div>
       </div>
     </StyledWrapper>
